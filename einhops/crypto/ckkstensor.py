@@ -160,6 +160,8 @@ def fhe_to_tensor(fhe_tensor):
     if isinstance(clear_tensor, numpy.ndarray):
         clear_tensor = torch.from_numpy(clear_tensor).to(torch.float32)
 
+    clear_tensor = clear_tensor.to(torch.float32)
+
     # edge-case: zero (unit tensors) or one dimensional (1-d arrays)
     if fhe_tensor.ndim == 0:
         return clear_tensor[0]
